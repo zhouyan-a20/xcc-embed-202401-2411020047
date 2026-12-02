@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>温湿度监测 · 串口上报实验</title>
+<style>
+  :root{
+    --bg:#f2f5f9; --card:#ffffff; --ink:#16202e; --sub:#66748a;
+    --line:#e2e8f0; --ok:#0f9d58; --warn:#e8890c; --bad:#d93025;
+    --cool:#2f6fd0; --hot:#e0523f; --shadow:0 2px 10px rgba(20,32,46,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+       padding:14px 14px 28px;max-width:760px;margin-inline:auto}
+  h1{font-size:19px;margin:2px 0 4px;letter-spacing:.3px}
+  .sub{font-size:12px;color:var(--sub);line-height:1.6}
+  .banner{margin:12px 0;padding:11px 14px;border-radius:12px;font-size:14px;
+          font-weight:600;display:flex;align-items:center;gap:9px;box-shadow:var(--shadow)}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .b-ok{background:#e7f6ed;color:var(--ok)}   .b-ok .dot{background:var(--ok)}
+  .b-warn{background:#fff3e0;color:var(--warn)} .b-warn .dot{background:var(--warn)}
+  .b-bad{background:#fdeaea;color:var(--bad)}  .b-bad .dot{background:var(--bad)}
+  .card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .card h2{font-size:13px;margin:0 0 11px;color:var(--sub);font-weight:600;letter-spacing:.5px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .tile{background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .tile .k{font-size:11px;color:var(--sub)}
+  .tile .v{font-size:23px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+  .tile .u{font-size:12px;font-weight:500;color:var(--sub);margin-left:3px}
+  .rows .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;
+             border-bottom:1px dashed var(--line);font-size:13px}
+  .rows .row:last-child{border-bottom:0}
+  .rows .row span:first-child{color:var(--sub)}
+  .rows .row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:1px 8px;border-radius:20px;font-size:11px;font-weight:600}
+  .p-ok{background:#e7f6ed;color:var(--ok)} .p-warn{background:#fff3e0;color:var(--warn)}
+  .p-bad{background:#fdeaea;color:var(--bad)} .p-idle{background:#eef1f5;color:var(--sub)}
+  button{width:100%;border:0;border-radius:11px;padding:13px;font-size:15px;font-weight:700;
+         background:var(--cool);color:#fff;cursor:pointer}
+  button:disabled{background:#aeb9c9;cursor:not-allowed}
+  .syncbox{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f7f9fc;
+           font-size:13px;line-height:1.6;border:1px solid var(--line)}
+  canvas{width:100%;height:170px;display:block}
+  .legend{font-size:11px;color:var(--sub);margin-top:5px}
+  .legend i{display:inline-block;width:10px;height:3px;vertical-align:middle;margin:0 4px 0 10px}
+  .events{max-height:210px;overflow:auto;font-size:12px;line-height:1.65}
+  .events div{padding:4px 0;border-bottom:1px dashed var(--line)}
+  .events .t{color:var(--sub);font-variant-numeric:tabular-nums;margin-right:6px}
+  .tag{font-size:10px;padding:1px 5px;border-radius:4px;margin-right:5px}
+  .tag-dev{background:#e8f0fe;color:#2f6fd0} .tag-sim{background:#f3e8fb;color:#8a3fc0}
+  .note{font-size:11.5px;color:var(--sub);line-height:1.75;padding:2px 2px 0}
+  footer{font-size:11px;color:var(--sub);line-height:1.7;margin-top:6px}
+</style>
+</head>
+<body>
+
+<h1>温湿度监测 · 串口上报</h1>
+<div class="sub">DHT11 → STM32(USART1) → 电脑上位机 → 手机网页 ｜ 每秒读取电脑缓存</div>
+
+<div id="banner" class="banner b-bad"><span class="dot"></span><span id="bannerText">正在连接服务…</span></div>
+
+<div class="card">
+  <h2>最新有效读数</h2>
+  <div class="grid">
+    <div class="tile"><div class="k">温度 Temperature</div>
+      <div class="v"><span id="temp">--</span><span class="u">°C</span></div></div>
+    <div class="tile"><div class="k">相对湿度 Humidity</div>
+      <div class="v"><span id="humi">--</span><span class="u">%RH</span></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>连接 · 采集 · 时效（三项独立）</h2>
+  <div class="rows">
+    <div class="row"><span>串口设备连接 connected</span><span id="conn">--</span></div>
+    <div class="row"><span>采集状态 sensor_status</span><span id="sensor">--</span></div>
+    <div class="row"><span>数据时效 stale（&gt;7s 过期）</span><span id="stale">--</span></div>
+    <div class="row"><span>距上次有效样本</span><span id="age">--</span></div>
+    <div class="row"><span>样本序号 seq</span><span id="seq">--</span></div>
+    <div class="row"><span>电脑接收时间 recv_at</span><span id="recv">--</span></div>
+    <div class="row"><span>最后有效读数时间</span><span id="lastValid">--</span></div>
+    <div class="row"><span>电脑当前时间（会持续变化）</span><span id="serverTime">--</span></div>
+    <div class="row"><span>历史样本 / 上限</span><span id="hist">--</span></div>
+    <div class="row"><span>串口 / 数据来源</span><span id="src">--</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>校时（电脑本地时间 → 开发板确认）</h2>
+  <button id="syncBtn">点击校时 POST /api/sync</button>
+  <div id="syncBox" class="syncbox">尚未发起校时。</div>
+  <div class="note">HTTP <b>202 只表示上位机已排队</b>，不等于校时成功。只有当前事务收到真实日期包的 <b>TIME,OK</b> 才显示成功；0xFF 探测阶段的 TIME,INVALID 是正常步骤，不计为失败。</div>
+</div>
+
+<div class="card">
+  <h2>历史趋势（最多 180 个样本，重启不保留）</h2>
+  <canvas id="chart" width="700" height="170"></canvas>
+  <div class="legend"><i style="background:#e0523f"></i>温度 °C<i style="background:#2f6fd0"></i>湿度 %RH</div>
+  <div class="note">曲线只画已收到的有效样本：只有一条样本时不会造出变化，长时间没有新样本也不会偷偷延伸。</div>
+</div>
+
+<div class="card">
+  <h2>事件记录（正常 / 失败 / 断线 / 恢复）</h2>
+  <div id="events" class="events">等待数据…</div>
+</div>
+
+<div class="card">
+  <div class="note">
+    · 网页显示的是<b>电脑接收时间</b>，不等于开发板软件时钟；断电后板上时钟回到初值，不自动校时。<br>
+    · 关闭手机浏览器<b>不会</b>停止 STM32 采集，也不会停止电脑后台接收。<br>
+    · 手机访问请用 <b>http://电脑局域网IP:8765/</b>；电脑本机用 <b>http://127.0.0.1:8765/</b>。<br>
+    · 0.0.0.0 是服务监听地址，不是浏览器地址；手机写 localhost 会访问手机自己。<br>
+    · 服务停止或刷新后无法连接时，本页会提示"服务不可用"，不会把旧数据伪装成正常。
+  </div>
+</div>
+
+<footer id="foot">访问地址：-- ｜ 端口 8765 ｜ 服务运行在电脑上（本机回环 / 手机走局域网）</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var lastSig = "";
+  var waitingSync = false;
+
+  function pill(text, kind) {
+    return '<span class="pill p-' + kind + '">' + text + "</span>";
+  }
+
+  function setBanner(kind, text) {
+    var b = $("banner");
+    b.className = "banner b-" + kind;
+    $("bannerText").textContent = text;
+  }
+
+  function failService(reason) {
+    setBanner("bad", "服务不可用 · " + reason);
+    ["temp", "humi"].forEach(function (id) { $(id).textContent = "--"; });
+    ["conn", "sensor", "stale", "age", "seq", "recv", "lastValid", "serverTime", "hist", "src"]
+      .forEach(function (id) { $(id).textContent = "--"; });
+    $("syncBox").innerHTML = pill("服务不可用", "bad") + " 无法确认校时结果，不显示成功。";
+    $("serverTime").textContent = new Date().toLocaleString("zh-CN", { hour12: false });
+    $("events").innerHTML = '<div>服务连接失败：' + reason + "</div>";
+    $("syncBtn").disabled = true;
+  }
+
+  function drawChart(history) {
+    var cv = $("chart"), ctx = cv.getContext("2d");
+    var W = cv.width, H = cv.height, pad = 28;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#f7f9fc"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#dde4ee"; ctx.lineWidth = 1;
+    for (var g = 0; g <= 4; g++) {
+      var y = pad + (H - 2 * pad) * g / 4;
+      ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(W - 8, y); ctx.stroke();
+    }
+    ctx.fillStyle = "#8a97a9"; ctx.font = "11px sans-serif";
+    ctx.fillText("60", 4, pad + 4); ctx.fillText("30", 4, H / 2 + 4);
+    ctx.fillText("0", 4, H - pad + 4);
+    if (!history || history.length === 0) {
+      ctx.fillStyle = "#8a97a9"; ctx.fillText("暂无有效样本", W / 2 - 42, H / 2); return;
+    }
+    function series(key, color) {
+      ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2;
+      ctx.beginPath();
+      history.forEach(function (s, i) {
+        var x = history.length === 1 ? W / 2 : pad + (W - pad - 12) * i / (history.length - 1);
+        var y = H - pad - (H - 2 * pad) * Math.max(0, Math.min(60, s[key])) / 60;
+        if (i === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
+      });
+      ctx.stroke();
+      // A single sample is drawn as one dot, never a fake rising line.
+      history.forEach(function (s, i) {
+        var x = history.length === 1 ? W / 2 : pad + (W - pad - 12) * i / (history.length - 1);
+        var y = H - pad - (H - 2 * pad) * Math.max(0, Math.min(60, s[key])) / 60;
+        ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    series("temp", "#e0523f");
+    series("humi", "#2f6fd0");
+    ctx.fillStyle = "#8a97a9"; ctx.font = "10px sans-serif";
+    ctx.fillText(history[0].t.slice(11), pad, H - 8);
+    if (history.length > 1) {
+      var t = history[history.length - 1].t.slice(11);
+      ctx.fillText(t, W - 8 - ctx.measureText(t).width, H - 8);
+    }
+  }
+
+  function render(d) {
+    // T10: never present stale cached data as "normal" if the service is gone.
+    $("temp").textContent = d.temperature === null ? "--" : d.temperature.toFixed(1);
+    $("humi").textContent = d.humidity === null ? "--" : d.humidity.toFixed(1);
+    $("seq").textContent = d.seq === null ? "--" : d.seq;
+    $("recv").textContent = d.recv_at || "--";
+    $("lastValid").textContent = d.last_valid_at || "--";
+    $("serverTime").textContent = d.server_time;
+    $("age").textContent = d.age_s === null ? "尚无有效样本" : d.age_s.toFixed(1) + " s";
+    $("hist").textContent = d.history_count + " / " + d.history_max;
+    $("src").textContent = d.com + " · " + (d.source === "simulation" ? "软件模拟" : "真实设备");
+
+    $("conn").innerHTML = d.connected ? pill("已连接", "ok") : pill("已断开", "bad");
+    var smap = { ok: ["正常", "ok"], error: ["传感器错误", "bad"],
+                 none: ["尚无数据", "idle"], disconnected: ["设备断开", "bad"] };
+    var s = smap[d.sensor_status] || ["未知", "idle"];
+    $("sensor").innerHTML = pill(s[0], s[1]);
+    $("stale").innerHTML = d.stale ? pill("已过期", "warn") : pill("新鲜", "ok");
+
+    if (!d.connected) {
+      setBanner("bad", "设备断开 · 不显示“正常”，旧数值仅供参考");
+    } else if (d.sensor_status === "error") {
+      setBanner("warn", "传感器采集失败 · 保留上次读数与时间");
+    } else if (d.stale) {
+      setBanner("warn", "数据已过期（超过 7 秒无有效样本）");
+    } else if (d.display_ok) {
+      setBanner("ok", "正常 · 真实有效数据持续更新");
+    } else {
+      setBanner("warn", "等待首个有效样本");
+    }
+
+    // Sync result: 202 is only "queued"; TIME,OK is the only success.
+    var sy = d.sync || {};
+    var map = { idle: ["未校时", "idle"], pending: ["校时事务进行中…", "warn"],
+                ok: ["校时成功 TIME,OK", "ok"], invalid: ["日期被拒绝 TIME,INVALID", "bad"],
+                timeout: ["3 秒内未收到确认", "bad"], error: ["校时未执行", "bad"] };
+    var m = map[sy.state] || [sy.state, "idle"];
+    var extra = "";
+    if (sy.probe_n !== null && sy.probe_n !== undefined) {
+      extra += "<br>探测 TIME,INVALID 位于第 " + sy.probe_n + " 个 ACK 后，补发 " +
+               (sy.pad === null ? "--" : sy.pad) + " 个 0xFF 恢复边界";
+    }
+    if (sy.frame) { extra += "<br>真实日期包 7 字节：" + sy.frame.join(" "); }
+    $("syncBox").innerHTML = pill(m[0], m[1]) + " " + (sy.detail || "") + extra;
+    $("syncBtn").disabled = (sy.state === "pending") || !d.connected;
+    $("syncBtn").textContent = (sy.state === "pending") ? "校时事务进行中…" : "点击校时 POST /api/sync";
+    if (sy.state !== "pending") { waitingSync = false; }
+
+    var ev = (d.events || []).slice(-16).reverse();
+    $("events").innerHTML = ev.length ? ev.map(function (e) {
+      var cls = e.source === "simulation" ? "tag-sim" : "tag-dev";
+      var txt = e.source === "simulation" ? "模拟" : "设备";
+      return '<div><span class="t">' + e.t.slice(11) + '</span>' +
+             '<span class="tag ' + cls + '">' + txt + "</span>" +
+             "<b>" + e.kind + "</b> · " + e.detail + "</div>";
+    }).join("") : "暂无事件";
+
+    drawChart(d.history);
+  }
+
+  function poll() {
+    fetch("/api/data", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); })
+      .then(function (d) {
+        var sig = JSON.stringify([d.server_time, d.lines, d.sync, d.events.length]);
+        render(d);
+        lastSig = sig;
+      })
+      .catch(function (e) { failService(e.message || "连接失败"); });
+  }
+
+  $("syncBtn").addEventListener("click", function () {
+    if (waitingSync) { return; }
+    waitingSync = true;
+    $("syncBtn").disabled = true;
+    $("syncBox").innerHTML = pill("请求已发出", "warn") + " 等待上位机排队…";
+    fetch("/api/sync", { method: "POST", headers: { "Content-Type": "application/json" },
+                         body: "{}" })
+      .then(function (r) { return r.json().then(function (j) { return { code: r.status, body: j }; }); })
+      .then(function (res) {
+        // 202 only means "queued". Never show success here.
+        $("syncBox").innerHTML = pill("HTTP " + res.code + " 已排队", "warn") +
+          " " + (res.body.reason || res.body.note || "") +
+          "<br>等待串口事务返回 TIME,OK…";
+        setTimeout(poll, 250);
+      })
+      .catch(function (e) {
+        waitingSync = false;
+        $("syncBox").innerHTML = pill("服务不可用", "bad") + " 校时请求失败：" + e.message;
+      });
+  });
+
+  $("foot").textContent = "访问地址：" + location.host +
+    " ｜ 端口 8765 ｜ 服务运行在电脑上（本机回环 / 手机走局域网）";
+  poll();
+  setInterval(poll, 1000);
+})();
+</script>
+</body>
+</html>

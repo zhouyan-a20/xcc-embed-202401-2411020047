@@ -1,7 +1,7 @@
 Dependencies for Project '0602_MatrixKey', Target '0602_MatrixKey': (DO NOT MODIFY !)
-F (startup_stm32f407xx.s)(0x6AE29DE3)(--cpu Cortex-M4.fp --pd "__EVAL SETA 1" -g --apcs=interwork -I"D:\New Folder\0602_MatrixKey\MDK-ARM\RTE"-ID:\IDE\MDK5\pack\ARM\CMSIS\4.5.0\CMSIS\Include-ID:\IDE\MDK5\pack\Keil\STM32F4xx_DFP\2.17.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include--pd "__UVISION_VERSION SETA 521" --pd "_RTE_ SETA 1" --pd "STM32F407xx SETA 1"--list startup_stm32f407xx.lst --xref -o 0602_matrixkey\startup_stm32f407xx.o --depend 0602_matrixkey\startup_stm32f407xx.d)
+F (startup_stm32f407xx.s)(0x6AF50AA7)(--cpu Cortex-M4.fp --pd "__EVAL SETA 1" -g --apcs=interwork -I"D:\New Folder\0602_MatrixKey\MDK-ARM\RTE"-ID:\IDE\MDK5\pack\ARM\CMSIS\4.5.0\CMSIS\Include-ID:\IDE\MDK5\pack\Keil\STM32F4xx_DFP\2.17.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include--pd "__UVISION_VERSION SETA 521" --pd "_RTE_ SETA 1" --pd "STM32F407xx SETA 1"--list startup_stm32f407xx.lst --xref -o 0602_matrixkey\startup_stm32f407xx.o --depend 0602_matrixkey\startup_stm32f407xx.d)
 F (../Core/Src/main.c)(0x6AE2A058)(--c99 -c --cpu Cortex-M4.fp -D__EVAL -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include-I"D:\New Folder\0602_MatrixKey\MDK-ARM\RTE"-ID:\IDE\MDK5\pack\ARM\CMSIS\4.5.0\CMSIS\Include-ID:\IDE\MDK5\pack\Keil\STM32F4xx_DFP\2.17.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="521" -D_RTE_ -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o 0602_matrixkey\main.o --omf_browse 0602_matrixkey\main.crf --depend 0602_matrixkey\main.d)
-I (../Core/Inc/main.h)(0x6AE29DE0)
+I (../Core/Inc/main.h)(0x6AF50A40)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6AE04DD0)
 I (../Core/Inc/stm32f4xx_hal_conf.h)(0x6AE0AEA3)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h)(0x6AE04DD0)
@@ -30,9 +30,9 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h)(0x6AE04DD0
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h)(0x6AE04DD0)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h)(0x6AE04DD0)
 I (../Core/Inc/gpio.h)(0x6AE0AEA1)
-F (../Core/Src/gpio.c)(0x6AE29DDE)(--c99 -c --cpu Cortex-M4.fp -D__EVAL -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include-I"D:\New Folder\0602_MatrixKey\MDK-ARM\RTE"-ID:\IDE\MDK5\pack\ARM\CMSIS\4.5.0\CMSIS\Include-ID:\IDE\MDK5\pack\Keil\STM32F4xx_DFP\2.17.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="521" -D_RTE_ -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o 0602_matrixkey\gpio.o --omf_browse 0602_matrixkey\gpio.crf --depend 0602_matrixkey\gpio.d)
+F (../Core/Src/gpio.c)(0x6AF50A3D)(--c99 -c --cpu Cortex-M4.fp -D__EVAL -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include-I"D:\New Folder\0602_MatrixKey\MDK-ARM\RTE"-ID:\IDE\MDK5\pack\ARM\CMSIS\4.5.0\CMSIS\Include-ID:\IDE\MDK5\pack\Keil\STM32F4xx_DFP\2.17.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="521" -D_RTE_ -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o 0602_matrixkey\gpio.o --omf_browse 0602_matrixkey\gpio.crf --depend 0602_matrixkey\gpio.d)
 I (../Core/Inc/gpio.h)(0x6AE0AEA1)
-I (../Core/Inc/main.h)(0x6AE29DE0)
+I (../Core/Inc/main.h)(0x6AF50A40)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6AE04DD0)
 I (../Core/Inc/stm32f4xx_hal_conf.h)(0x6AE0AEA3)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h)(0x6AE04DD0)
@@ -60,8 +60,8 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h)(0x6AE04DD0)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h)(0x6AE04DD0)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h)(0x6AE04DD0)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h)(0x6AE04DD0)
-F (../Core/Src/stm32f4xx_it.c)(0x6AE0AEA2)(--c99 -c --cpu Cortex-M4.fp -D__EVAL -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include-I"D:\New Folder\0602_MatrixKey\MDK-ARM\RTE"-ID:\IDE\MDK5\pack\ARM\CMSIS\4.5.0\CMSIS\Include-ID:\IDE\MDK5\pack\Keil\STM32F4xx_DFP\2.17.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="521" -D_RTE_ -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o 0602_matrixkey\stm32f4xx_it.o --omf_browse 0602_matrixkey\stm32f4xx_it.crf --depend 0602_matrixkey\stm32f4xx_it.d)
-I (../Core/Inc/main.h)(0x6AE29DE0)
+F (../Core/Src/stm32f4xx_it.c)(0x6AF50A3E)(--c99 -c --cpu Cortex-M4.fp -D__EVAL -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include-I"D:\New Folder\0602_MatrixKey\MDK-ARM\RTE"-ID:\IDE\MDK5\pack\ARM\CMSIS\4.5.0\CMSIS\Include-ID:\IDE\MDK5\pack\Keil\STM32F4xx_DFP\2.17.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="521" -D_RTE_ -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o 0602_matrixkey\stm32f4xx_it.o --omf_browse 0602_matrixkey\stm32f4xx_it.crf --depend 0602_matrixkey\stm32f4xx_it.d)
+I (../Core/Inc/main.h)(0x6AF50A40)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6AE04DD0)
 I (../Core/Inc/stm32f4xx_hal_conf.h)(0x6AE0AEA3)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h)(0x6AE04DD0)
@@ -89,9 +89,9 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h)(0x6AE04DD0)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h)(0x6AE04DD0)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h)(0x6AE04DD0)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h)(0x6AE04DD0)
-I (../Core/Inc/stm32f4xx_it.h)(0x6AE0AEA2)
+I (../Core/Inc/stm32f4xx_it.h)(0x6AF50A3E)
 F (../Core/Src/stm32f4xx_hal_msp.c)(0x6AE0AEA2)(--c99 -c --cpu Cortex-M4.fp -D__EVAL -g -O3 --apcs=interwork --split_sections -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include-I"D:\New Folder\0602_MatrixKey\MDK-ARM\RTE"-ID:\IDE\MDK5\pack\ARM\CMSIS\4.5.0\CMSIS\Include-ID:\IDE\MDK5\pack\Keil\STM32F4xx_DFP\2.17.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include-D__UVISION_VERSION="521" -D_RTE_ -DSTM32F407xx -DUSE_HAL_DRIVER -DSTM32F407xx-o 0602_matrixkey\stm32f4xx_hal_msp.o --omf_browse 0602_matrixkey\stm32f4xx_hal_msp.crf --depend 0602_matrixkey\stm32f4xx_hal_msp.d)
-I (../Core/Inc/main.h)(0x6AE29DE0)
+I (../Core/Inc/main.h)(0x6AF50A40)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6AE04DD0)
 I (../Core/Inc/stm32f4xx_hal_conf.h)(0x6AE0AEA3)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h)(0x6AE04DD0)

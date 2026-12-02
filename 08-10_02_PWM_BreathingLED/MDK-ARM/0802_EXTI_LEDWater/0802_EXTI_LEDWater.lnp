@@ -1,0 +1,27 @@
+--cpu Cortex-M4.fp
+"0802_exti_ledwater\startup_stm32f407xx.o"
+"0802_exti_ledwater\main.o"
+"0802_exti_ledwater\gpio.o"
+"0802_exti_ledwater\tim.o"
+"0802_exti_ledwater\stm32f4xx_it.o"
+"0802_exti_ledwater\stm32f4xx_hal_msp.o"
+"0802_exti_ledwater\stm32f4xx_hal_rcc.o"
+"0802_exti_ledwater\stm32f4xx_hal_rcc_ex.o"
+"0802_exti_ledwater\stm32f4xx_hal_flash.o"
+"0802_exti_ledwater\stm32f4xx_hal_flash_ex.o"
+"0802_exti_ledwater\stm32f4xx_hal_flash_ramfunc.o"
+"0802_exti_ledwater\stm32f4xx_hal_gpio.o"
+"0802_exti_ledwater\stm32f4xx_hal_dma_ex.o"
+"0802_exti_ledwater\stm32f4xx_hal_dma.o"
+"0802_exti_ledwater\stm32f4xx_hal_pwr.o"
+"0802_exti_ledwater\stm32f4xx_hal_pwr_ex.o"
+"0802_exti_ledwater\stm32f4xx_hal_cortex.o"
+"0802_exti_ledwater\stm32f4xx_hal.o"
+"0802_exti_ledwater\stm32f4xx_hal_exti.o"
+"0802_exti_ledwater\stm32f4xx_hal_tim.o"
+"0802_exti_ledwater\stm32f4xx_hal_tim_ex.o"
+"0802_exti_ledwater\system_stm32f4xx.o"
+--strict --scatter "0802_EXTI_LEDWater\0802_EXTI_LEDWater.sct"
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "0802_EXTI_LEDWater.map" -o 0802_EXTI_LEDWater\0802_EXTI_LEDWater.axf
